@@ -1,0 +1,26 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets — NEVER commit these
+.env
+credentials.json
+token.json
+
+# Vector DB — rebuild from source files
+chroma_db/
+
+# Uploaded docs
+data/
+
+# Audit & logs (may contain hashed IPs — keep off GitHub)
+audit.log
+*.log
+
+# OS
+.DS_Store
+
+# Claude Code local memory
+.claude/
