@@ -13,11 +13,10 @@ langchain-text-splitters>=0.2.0
 langchain-ollama>=0.1.0
 langchain-chroma>=0.1.0
 langchain-groq>=0.1.0
-langchain-huggingface>=0.0.3
 
-# LLMs / Embeddings
+# LLMs / Embeddings — fastembed uses ONNX (no PyTorch, ~80 MB vs ~400 MB)
 groq>=0.4.0
-sentence-transformers>=2.2.0
+fastembed>=0.2.0
 
 # Vector store
 chromadb>=1.0.0

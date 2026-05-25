@@ -14,10 +14,11 @@ LLM_PROVIDER: str = os.getenv(
 )
 
 # ── Embeddings ────────────────────────────────────────────────────────────────
-# EMBED_PROVIDER=huggingface  → sentence-transformers (works everywhere, no Ollama)
-# EMBED_PROVIDER=ollama       → nomic-embed-text via local Ollama
-EMBED_PROVIDER: str  = os.getenv("EMBED_PROVIDER", "huggingface")
-HF_EMBED_MODEL: str  = os.getenv("HF_EMBED_MODEL", "all-MiniLM-L6-v2")
+# EMBED_PROVIDER=fastembed → ONNX-based (no PyTorch, ~80 MB RAM) — default for cloud
+# EMBED_PROVIDER=ollama    → nomic-embed-text via local Ollama
+EMBED_PROVIDER: str    = os.getenv("EMBED_PROVIDER", "fastembed")
+FASTEMBED_MODEL: str   = os.getenv("FASTEMBED_MODEL", "BAAI/bge-small-en-v1.5")
+HF_EMBED_MODEL: str    = os.getenv("HF_EMBED_MODEL", "all-MiniLM-L6-v2")  # kept for local compat
 
 # ── Ollama (local fallback for LLM only) ──────────────────────────────────────
 OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")

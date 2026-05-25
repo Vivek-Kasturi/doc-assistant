@@ -12,22 +12,22 @@ from typing import List, Optional
 
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 
 from app.core.config import (
-    EMBED_PROVIDER, HF_EMBED_MODEL,
+    EMBED_PROVIDER, FASTEMBED_MODEL,
     OLLAMA_BASE_URL, EMBED_MODEL,
     CHROMA_PATH, DATA_DIR, CHUNK_SIZE, CHUNK_OVERLAP,
 )
 
 
 def _embeddings():
-    """Return the embedding model. HuggingFace works locally and on cloud (no Ollama)."""
+    """Return embedding model. FastEmbed (ONNX) is default — no PyTorch, low RAM."""
     if EMBED_PROVIDER == "ollama":
+        from langchain_ollama import OllamaEmbeddings
         return OllamaEmbeddings(model=EMBED_MODEL, base_url=OLLAMA_BASE_URL)
-    from langchain_huggingface import HuggingFaceEmbeddings
-    return HuggingFaceEmbeddings(model_name=HF_EMBED_MODEL)
+    from langchain_community.embeddings import FastEmbedEmbeddings
+    return FastEmbedEmbeddings(model_name=FASTEMBED_MODEL)
 
 
 def _splitter() -> RecursiveCharacterTextSplitter:

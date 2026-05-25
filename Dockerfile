@@ -12,9 +12,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Pre-download the HuggingFace embedding model into the image so the
-# first request doesn't stall waiting for a 90 MB download at runtime.
-RUN python3 -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
+# Pre-download the FastEmbed ONNX model so the first request doesn't stall.
+# Uses ONNX Runtime (not PyTorch) — ~80 MB RAM at runtime vs ~400 MB for sentence-transformers.
+RUN python3 -c "from fastembed import TextEmbedding; list(TextEmbedding('BAAI/bge-small-en-v1.5').embed(['warmup']))"
 
 # Copy application code
 COPY app/ app/

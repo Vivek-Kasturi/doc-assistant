@@ -8,11 +8,10 @@ to try internet search.
 from typing import List, Tuple
 
 from langchain_core.documents import Document
-from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 
 from app.core.config import (
-    EMBED_PROVIDER, HF_EMBED_MODEL,
+    EMBED_PROVIDER, FASTEMBED_MODEL,
     OLLAMA_BASE_URL, EMBED_MODEL,
     CHROMA_PATH, TOP_K, SIMILARITY_THRESHOLD,
 )
@@ -20,9 +19,10 @@ from app.core.config import (
 
 def _embeddings():
     if EMBED_PROVIDER == "ollama":
+        from langchain_ollama import OllamaEmbeddings
         return OllamaEmbeddings(model=EMBED_MODEL, base_url=OLLAMA_BASE_URL)
-    from langchain_huggingface import HuggingFaceEmbeddings
-    return HuggingFaceEmbeddings(model_name=HF_EMBED_MODEL)
+    from langchain_community.embeddings import FastEmbedEmbeddings
+    return FastEmbedEmbeddings(model_name=FASTEMBED_MODEL)
 
 
 def _vectorstore() -> Chroma:
