@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.py[cod]
+.env
+credentials.json
+token.json
+chroma_db/
+data/
+audit.log
+*.log
+.DS_Store
+.git/
+.claude/

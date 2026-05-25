@@ -1,0 +1,45 @@
+app = "doc-assistant"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  CHROMA_PATH = "/data/chroma_db"
+  DATA_DIR = "/data/uploads"
+  EMBED_PROVIDER = "huggingface"
+  HF_EMBED_MODEL = "all-MiniLM-L6-v2"
+  LLM_PROVIDER = "groq"
+  GROQ_MODEL = "llama-3.1-8b-instant"
+  ENABLE_DOCS = "false"
+  AUDIT_LOG_FILE = "/data/audit.log"
+  SEARCH_FALLBACK = "true"
+  TOP_K = "5"
+  SIMILARITY_THRESHOLD = "0.3"
+  CHUNK_SIZE = "1000"
+  CHUNK_OVERLAP = "200"
+
+# Secrets (ADMIN_API_KEY, GROQ_API_KEY, CHAT_API_KEY) are set via
+# `fly secrets set` — never stored in this file.
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 50
+    soft_limit = 25
+
+[[mounts]]
+  source = "doc_assistant_data"
+  destination = "/data"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
